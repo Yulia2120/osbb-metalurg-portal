@@ -1,1493 +1,1247 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ОСББ «МЕТАЛУРГ-2016» — Портал фінансової прозорості</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#1e293b',
-                            900: '#0f172a',
-                            950: '#020617',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Плавні переходи та стилізація скролу */
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-            color: #0f172a;
-        }
-        .tab-active {
-            background-color: #0f172a;
-            color: #ffffff;
-        }
-        .tab-inactive {
-            color: #475569;
-        }
-        .tab-inactive:hover {
-            background-color: #e2e8f0;
-            color: #0f172a;
-        }
-        /* Анімація появи контенту */
-        .fade-in {
-            animation: fadeIn 0.25s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* Кастомний скролбар для таблиць на мобільних */
-        .custom-scroll::-webkit-scrollbar {
-            height: 6px;
-            width: 6px;
-        }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ОСББ «МЕТАЛУРГ-2016» — Портал фінансової прозорості</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><path d='M16 48V24l16-10 16 10v24H36V36h-8v12H16z' fill='%2310b981'/></svg>" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --rose: #e11d48;
+      --rose-light: #fff1f2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #34d399;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 12.5px; color: #94a3b8; }
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
+    }
+    .owner-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 70px;
+      z-index: 30;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+    .nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--navy); }
+    .section-desc { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-20 { margin-top: 20px; }
+    .mt-24 { margin-top: 24px; }
+
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-wrap { top: 0; position: relative; }
+      .topbar { position: relative; }
+    }
+
+    /* KPI */
+    .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 26px; font-weight: 800; color: var(--navy); margin-top: 6px; letter-spacing: -0.4px; }
+    .kpi-note { font-size: 12.5px; margin-top: 6px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+    .text-emerald { color: var(--emerald); }
+    .text-blue { color: var(--blue); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+    .text-muted { color: var(--muted); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-emerald { background: var(--emerald-light); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-blue { background: var(--blue-light); color: var(--blue); border: 1px solid #bfdbfe; }
+    .badge-amber { background: var(--amber-light); color: var(--amber); border: 1px solid #fde68a; }
+    .badge-rose { background: var(--rose-light); color: var(--rose); border: 1px solid #fecdd3; }
+    .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-light); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-emerald:hover { background: #047857; }
+    .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: 700; }
+
+    /* Progress Bar */
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Controls / Filters */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .input, .select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+    /* Bar Chart (Plan vs Fact) */
+    .chart-row { margin-bottom: 14px; }
+    .chart-row:last-child { margin-bottom: 0; }
+    .chart-meta { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; font-weight: 600; }
+    .bar-track { height: 12px; background: #e2e8f0; border-radius: 6px; overflow: hidden; margin-bottom: 4px; }
+    .bar-fill { height: 100%; border-radius: 6px; }
+
+    /* Callout */
+    .callout {
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      border: 1px solid;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .callout-blue { background: var(--blue-light); border-color: #bfdbfe; color: #1e3a8a; }
+    .callout-amber { background: var(--amber-light); border-color: #fde68a; color: #78350f; }
+    .callout-emerald { background: var(--emerald-light); border-color: var(--emerald-border); color: #064e3b; }
+
+    /* Voting */
+    .vote-card { display: flex; flex-direction: column; gap: 14px; }
+    .vote-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 560px) { .vote-options { grid-template-columns: 1fr; } }
+    .vote-opt-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .vote-opt-btn:hover { border-color: #94a3b8; }
+    .vote-opt-btn.selected-for { background: var(--emerald-light); border-color: var(--emerald); color: var(--emerald); }
+    .vote-opt-btn.selected-against { background: var(--rose-light); border-color: var(--rose); color: var(--rose); }
+    .vote-opt-btn.selected-abstain { background: var(--amber-light); border-color: var(--amber); color: var(--amber); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      padding: 24px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-close {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .modal-close:hover { background: #e2e8f0; color: var(--text); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-    <!-- Верхня навігаційна панель -->
-    <header class="bg-navy-900 text-white sticky top-0 z-40 shadow-md border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Логотип та назва -->
-                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('dashboard')">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
-                        <i data-lucide="building-2" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <div class="font-bold text-base sm:text-lg tracking-tight leading-tight">ОСББ «МЕТАЛУРГ-2016»</div>
-                        <div class="text-xs text-slate-400 flex items-center gap-1">
-                            <i data-lucide="map-pin" class="w-3 h-3"></i>
-                            вул. Чарівна, 4, м. Кам'янське
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Бейдж статусу оновлення (десктоп) -->
-                <div class="hidden md:flex items-center gap-4">
-                    <div class="flex items-center gap-2 text-xs bg-slate-800/80 border border-slate-700 px-3 py-1.5 rounded-full text-slate-300">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Дані оновлено: 28.12.2026
-                    </div>
-                    <div class="text-xs text-slate-400 border-l border-slate-700 pl-4">
-                        Відкритий портал<br><span class="text-white font-medium">Фінансової звітності</span>
-                    </div>
-                </div>
-
-                <!-- Мобільна кнопка меню -->
-                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800" onclick="toggleMobileMenu()">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-            </div>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>
+          </svg>
         </div>
-
-        <!-- Горизонтальна панель вкладок (десктоп) -->
-        <nav class="bg-white border-b border-slate-200 shadow-sm hidden md:block">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex space-x-2 py-2.5 overflow-x-auto" id="desktopNav">
-                    <!-- Заповнюється через JS -->
-                </div>
-            </div>
-        </nav>
-
-        <!-- Мобільне меню -->
-        <nav id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-1 shadow-lg">
-            <!-- Заповнюється через JS -->
-        </nav>
-    </header>
-
-    <!-- Основний контент -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
-        <!-- ========================================== -->
-        <!-- 1. РОЗДІЛ: ГОЛОВНА (ДАШБОРД) -->
-        <!-- ========================================== -->
-        <section id="section-dashboard" class="space-y-6 fade-in">
-            <!-- Привітальний банер -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-2 border border-emerald-200">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                        Відкритий стандарт управління
-                    </div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Дашборд фінансової прозорості</h1>
-                    <p class="text-sm text-slate-600 mt-1 max-w-2xl">
-                        Оперативний зріз коштів співвласників, виконання затвердженого кошторису за 2026 рік та підтверджених платежів ОСББ.
-                    </p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="switchTab('expenses')" class="inline-flex items-center gap-2 px-4 py-2.5 bg-navy-900 text-white text-sm font-medium rounded-xl hover:bg-slate-800 transition shadow-sm">
-                        <i data-lucide="receipt" class="w-4 h-4"></i>
-                        Реєстр витрат
-                    </button>
-                    <button onclick="switchTab('budget')" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-300 text-slate-700 text-sm font-medium rounded-xl hover:bg-slate-50 transition">
-                        <i data-lucide="pie-chart" class="w-4 h-4"></i>
-                        Кошторис
-                    </button>
-                </div>
-            </div>
-
-            <!-- KPI Картки -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                <!-- Картка 1 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Поточний рахунок</span>
-                        <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
-                            <i data-lucide="wallet" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <div class="text-2xl font-bold text-slate-900">142 850 ₴</div>
-                    <div class="mt-2 flex items-center text-xs text-emerald-600 font-medium gap-1">
-                        <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-                        +18 400 ₴ за грудень (внески)
-                    </div>
-                </div>
-
-                <!-- Картка 2 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Ремонтний фонд</span>
-                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                            <i data-lucide="wrench" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <div class="text-2xl font-bold text-slate-900">68 420 ₴</div>
-                    <div class="mt-2 flex items-center text-xs text-slate-500 gap-1">
-                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
-                        Цільові накопичення будинку
-                    </div>
-                </div>
-
-                <!-- Картка 3 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Резервний фонд</span>
-                        <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-                            <i data-lucide="shield" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <div class="text-2xl font-bold text-slate-900">31 200 ₴</div>
-                    <div class="mt-2 flex items-center text-xs text-amber-700 font-medium gap-1">
-                        <i data-lucide="info" class="w-3.5 h-3.5"></i>
-                        На непередбачені аварії
-                    </div>
-                </div>
-
-                <!-- Картка 4 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Виконання кошторису</span>
-                        <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-                        </div>
-                    </div>
-                    <div class="text-2xl font-bold text-slate-900">91.4%</div>
-                    <div class="mt-2 w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 91.4%"></div>
-                    </div>
-                    <div class="mt-1.5 text-xs text-slate-500 flex justify-between">
-                        <span>Факт: 274 200 ₴</span>
-                        <span>План: 300 000 ₴</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Двоколонковий блок: Графік План vs Факт + Останні операції -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Візуальне порівняння Кошторис (План vs Факт) -->
-                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-                        <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Кошторис: План vs Факт (2026)</h2>
-                            <p class="text-xs text-slate-500">Розподіл фактичних витрат за ключовими статтями</p>
-                        </div>
-                        <div class="flex items-center gap-4 text-xs">
-                            <span class="flex items-center gap-1.5 text-slate-600">
-                                <span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> План
-                            </span>
-                            <span class="flex items-center gap-1.5 text-slate-600">
-                                <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Факт
-                            </span>
-                        </div>
-                    </div>
-                    <div class="space-y-4" id="dashboardChartContainer">
-                        <!-- Генерується через JS -->
-                    </div>
-                </div>
-
-                <!-- Останні підтверджені операції -->
-                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col">
-                    <div class="flex items-center justify-between mb-4">
-                        <div>
-                            <h2 class="text-base sm:text-lg font-bold text-slate-900">Останні витрати</h2>
-                            <p class="text-xs text-slate-500">Оприлюднено після документального підтвердження</p>
-                        </div>
-                        <button onclick="switchTab('expenses')" class="text-xs font-semibold text-navy-900 hover:text-emerald-600 flex items-center gap-1">
-                            Всі <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                    <div class="space-y-3 flex-grow" id="recentTransactionsList">
-                        <!-- Генерується через JS -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 2. РОЗДІЛ: КОШТОРИС ТА ФОНДИ -->
-        <!-- ========================================== -->
-        <section id="section-budget" class="hidden space-y-6 fade-in">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Кошторис та рух коштів по фондах</h1>
-                <p class="text-sm text-slate-600 mt-1">
-                    Детальний звіт про виконання затвердженого кошторису 2026 року та стан кожного цільового фонду ОСББ «МЕТАЛУРГ-2016».
-                </p>
-            </div>
-
-            <!-- Картки фондів (п. 2, 3) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Основний фонд -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative overflow-hidden">
-                    <div class="absolute top-0 left-0 right-0 h-1 bg-navy-900"></div>
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="font-bold text-slate-900">Основний фонд</h3>
-                        <span class="px-2.5 py-0.5 text-xs font-medium bg-slate-100 text-slate-700 rounded-full">Утримання</span>
-                    </div>
-                    <div class="space-y-2 text-sm">
-                        <div class="flex justify-between text-slate-600">
-                            <span>Надходження (внески):</span>
-                            <span class="font-semibold text-emerald-600">+238 400 ₴</span>
-                        </div>
-                        <div class="flex justify-between text-slate-600">
-                            <span>Фактичні витрати:</span>
-            <!-- 5. РОЗДІЛ: ДОКУМЕНТИ ТА ПРОТОКОЛИ -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="documentsList">
-                <!-- Генерується через JS -->
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 6. РОЗДІЛ: ГОЛОСУВАННЯ (Е-ЗБОРИ) -->
-        <!-- ========================================== -->
-        <section id="section-voting" class="hidden space-y-6 fade-in">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-2 border border-indigo-200">
-                        <i data-lucide="vote" class="w-3.5 h-3.5"></i>
-                        Електронні збори та опитування
-                    </div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Голосування співвласників</h1>
-                    <p class="text-sm text-slate-600 mt-1 max-w-2xl">
-                        Вага голосу розраховується пропорційно площі квартири (кв. м) згідно з Законом України «Про особливості здійснення права власності у багатоквартирному будинку».
-                    </p>
-                </div>
-
-                <!-- Вибір активного профілю співвласника -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 shrink-0 min-w-[260px]">
-                    <label for="voterSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                        Активний співвласник (демо)
-                    </label>
-                    <select id="voterSelect" onchange="changeVoterProfile()" class="w-full px-3 py-2 text-sm font-medium rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-navy-900/20">
-                        <!-- Заповнюється через JS -->
-                    </select>
-                    <div id="voterMeta" class="mt-2 text-xs text-slate-600 flex items-center justify-between">
-                        <!-- Заповнюється через JS -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Правове нагадування -->
-            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-900">
-                <i data-lucide="scale" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
-                <div>
-                    <strong class="font-semibold">Вимоги до ідентифікації:</strong>
-                    Для юридичної чинності письмового опитування/е-голосування необхідна верифікація права власності (витяг з ДРРП) та підпис співвласника. У цьому прототипі голос фіксується локально у браузері для демонстрації підрахунку кворуму.
-                </div>
-            </div>
-
-            <!-- Фільтр статусу голосувань -->
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex flex-wrap gap-2" id="votingFilterBtns">
-                    <button onclick="setVotingFilter('ALL')" data-vfilter="ALL" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white transition">Усі питання</button>
-                    <button onclick="setVotingFilter('ACTIVE')" data-vfilter="ACTIVE" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Активні</button>
-                    <button onclick="setVotingFilter('CLOSED')" data-vfilter="CLOSED" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Завершені</button>
-                </div>
-                <button onclick="resetVotingDemo()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Скинути демо-голоси
-                </button>
-            </div>
-
-            <!-- Список питань голосування -->
-            <div id="votingList" class="space-y-5">
-                <!-- Генерується через JS -->
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 7. РОЗДІЛ: ОПЛАТА ВНЕСКІВ (КАБІНЕТ) -->
-        <!-- ========================================== -->
-        <section id="section-payments" class="hidden space-y-6 fade-in">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-2 border border-emerald-200">
-                        <i data-lucide="credit-card" class="w-3.5 h-3.5"></i>
-                        Особистий кабінет співвласника
-                    </div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Оплата внесків та звірка розрахунків</h1>
-                    <p class="text-sm text-slate-600 mt-1">
-                        Прозора деталізація нарахувань, копіювання IBAN в один клік та формування квитанції з фіксацією в історії.
-                    </p>
-                </div>
-
-                <!-- Перемикач особового рахунку -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 shrink-0 min-w-[260px]">
-                    <label for="accountSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                        Особовий рахунок (демо)
-                    </label>
-                    <select id="accountSelect" onchange="changeAccountProfile()" class="w-full px-3 py-2 text-sm font-medium rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-navy-900/20">
-                        <!-- Заповнюється через JS -->
-                    </select>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Ліва колонка: Нарахування та звірка ДВК -->
-                <div class="lg:col-span-7 space-y-5">
-                    <!-- Картка особового рахунку -->
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm" id="accountCard">
-                        <!-- Заповнюється через JS -->
-                    </div>
-
-                    <!-- Реквізити IBAN -->
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                        <div class="flex items-center justify-between mb-3">
-                            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                                <i data-lucide="landmark" class="w-4 h-4 text-slate-600"></i>
-                                Банківські реквізити ОСББ «МЕТАЛУРГ-2016»
-                            </h2>
-                            <button onclick="copyIban()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-slate-800 transition">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                                <span id="copyIbanLabel">Копіювати IBAN</span>
-                            </button>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 sm:col-span-2">
-                                <div class="text-slate-500">IBAN (поточний рахунок)</div>
-                                <div id="ibanValue" class="font-mono font-bold text-sm text-slate-900 mt-0.5 select-all">UA453052990000026008012345678</div>
-                            </div>
-                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                <div class="text-slate-500">Отримувач</div>
-                                <div class="font-semibold text-slate-900 mt-0.5">ОСББ «МЕТАЛУРГ-2016»</div>
-                            </div>
-                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                                <div class="text-slate-500">ЄДРПОУ / Банк</div>
-                                <div class="font-semibold text-slate-900 mt-0.5">40812345 • АТ КБ «ПриватБанк»</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Права колонка: Платіжний модуль -->
-                <div class="lg:col-span-5 space-y-5">
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                            <i data-lucide="wallet-cards" class="w-5 h-5 text-emerald-600"></i>
-                            Швидка оплата (демо-симуляція)
-                        </h2>
-
-                        <form id="paymentForm" onsubmit="submitPayment(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Сума до сплати (₴)</label>
-                                <input type="number" id="payAmount" min="1" step="0.01" required
-                                       class="w-full px-4 py-2.5 text-base font-bold rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600">
-                                <div class="flex flex-wrap gap-1.5 mt-2">
-                                    <button type="button" onclick="setPayPreset('maintenance')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700">Лише утримання</button>
-                                    <button type="button" onclick="setPayPreset('total')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700">Увесь баланс</button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Спосіб оплати</label>
-                                <div class="grid grid-cols-2 gap-2" id="payMethodGroup">
-                                    <button type="button" data-method="card" onclick="selectPayMethod('card')" class="pay-method-btn p-3 rounded-xl border-2 border-navy-900 bg-slate-50 text-left transition">
-                                        <div class="text-xs font-bold text-slate-900">Банківська картка</div>
-                                        <div class="text-[11px] text-slate-500">Visa / Mastercard</div>
-                                    </button>
-                                    <button type="button" data-method="wallet" onclick="selectPayMethod('wallet')" class="pay-method-btn p-3 rounded-xl border border-slate-200 bg-white text-left transition">
-                                        <div class="text-xs font-bold text-slate-900">Apple / Google Pay</div>
-                                        <div class="text-[11px] text-slate-500">Миттєвий платіж</div>
-                                    </button>
-                                    <button type="button" data-method="iban" onclick="selectPayMethod('iban')" class="pay-method-btn p-3 rounded-xl border border-slate-200 bg-white text-left transition col-span-2">
-                                        <div class="text-xs font-bold text-slate-900">Переказ за реквізитами IBAN</div>
-                                        <div class="text-[11px] text-slate-500">Фіксація платіжного доручення в кабінеті</div>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="payComment" class="block text-xs font-semibold text-slate-600 mb-1.5">Призначення платежу</label>
-                                <input type="text" id="payComment" required
-                                       class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-navy-900/20">
-                            </div>
-
-                            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
-                                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                                Провести оплату та сформувати квитанцію
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Історія оплат -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="p-5 border-b border-slate-200 flex items-center justify-between">
-                    <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Історія оплат за рахунком</h2>
-                        <p class="text-xs text-slate-500">Включає попередні та щойно проведені демо-транзакції</p>
-                    </div>
-                </div>
-                <div class="overflow-x-auto custom-scroll">
-                    <table class="w-full text-sm text-left">
-                        <thead class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
-                            <tr>
-                                <th class="px-5 py-3 font-semibold">Транзакція</th>
-                                <th class="px-5 py-3 font-semibold">Дата</th>
-                                <th class="px-5 py-3 font-semibold">Спосіб</th>
-                                <th class="px-5 py-3 font-semibold">Призначення</th>
-                                <th class="px-5 py-3 font-semibold text-right">Сума</th>
-                                <th class="px-5 py-3 font-semibold text-center">Квитанція</th>
-                            </tr>
-                        </thead>
-                        <tbody id="paymentsHistoryBody" class="divide-y divide-slate-100">
-                            <!-- Заповнюється через JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Футер -->
-    <footer class="bg-white border-t border-slate-200 mt-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                <div class="text-xs text-slate-500 max-w-3xl leading-relaxed">
-                    <strong class="text-slate-700">Прототип порталу відкритої фінансової звітності ОСББ «МЕТАЛУРГ-2016».</strong>
-                    Дані в демонстраційному режимі наведено як приклад структури.
-                    Прозорість фінансів — сучасний стандарт відповідального управління спільною власністю.
-                </div>
-                <div class="text-xs text-slate-400 shrink-0">
-                    © 2026 ОСББ «МЕТАЛУРГ-2016» • вул. Чарівна, 4
-                </div>
-            </div>
+        <div>
+          <div class="brand-title">ОСББ «МЕТАЛУРГ-2016»</div>
+          <div class="brand-sub">вул. Чарівна, 4, м. Кам'янське • Портал відкритої фінансової звітності</div>
         </div>
-    </footer>
-
-    <!-- Модальне вікно перегляду документа -->
-    <div id="docModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event)">
-        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden fade-in">
-            <!-- Шапка модалки -->
-            <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                        <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
-                    </div>
-                    <div class="truncate">
-                        <h3 id="modalTitle" class="font-bold text-sm sm:text-base truncate">Перегляд документа</h3>
-                        <p id="modalSubtitle" class="text-xs text-slate-400 truncate">Деталі файлу</p>
-                    </div>
-                </div>
-                <button onclick="closeDocModal()" class="p-1.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <!-- Тіло модалки -->
-            <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto custom-scroll">
-                <!-- Попередження про захист ПД -->
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-800">
-                    <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
-                    <div>
-                        <strong class="font-semibold">Персональні дані приховано.</strong>
-                        Відповідно до Закону України «Про захист персональних даних» підписи, паспортні дані, РНОКПП та контактні номери приватних осіб замасковано перед публікацією.
-                    </div>
-                </div>
-
-                <!-- Імітація паперового документа -->
-                <div id="modalDocBody" class="bg-slate-50 border border-slate-200 rounded-xl p-5 font-mono text-xs sm:text-sm text-slate-800 space-y-3 leading-relaxed">
-                    <!-- Контент підставляється через JS -->
-                </div>
-            </div>
-
-            <!-- Футер модалки -->
-            <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex items-center justify-end gap-2">
-                <button onclick="closeDocModal()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-medium hover:bg-slate-800 transition">
-                    Закрити перегляд
-                </button>
-            </div>
-        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill-live"><span class="dot-live"></span>Дані оновлено: 28.12.2026</span>
+        <span class="owner-badge" id="headerOwnerBadge">Співвласник кв. № 8</span>
+      </div>
     </div>
+  </header>
 
-    <script>
-        // ============================================================
-        // ДЕМОНСТРАЦІЙНІ ДАНІ ПОРТАЛУ ОСББ «МЕТАЛУРГ-2016»
-        // ============================================================
+  <!-- Navigation -->
+  <nav class="nav-wrap" aria-label="Розділи порталу">
+    <div class="nav-inner" id="navBar"></div>
+  </nav>
 
-        const NAV_ITEMS = [
-            { id: 'dashboard', label: 'Головна', icon: 'layout-dashboard' },
-            { id: 'budget', label: 'Кошторис та фонди', icon: 'pie-chart' },
-            { id: 'expenses', label: 'Реєстр витрат', icon: 'receipt' },
-            { id: 'repairs', label: 'Планові ремонти', icon: 'wrench' },
-            { id: 'documents', label: 'Документи та протоколи', icon: 'folder-open' },
-            { id: 'voting', label: 'Голосування', icon: 'vote' },
-            { id: 'payments', label: 'Оплата внесків', icon: 'credit-card' }
-        ];
+  <!-- Main Content -->
+  <main class="container" id="appRoot"></main>
 
-        const BUDGET_ITEMS = [
-            { category: 'Утримання будинку (прибирання, поточний догляд)', plan: 84000, fact: 81200 },
-            { category: 'Прибудинкова територія та вивіз побутових відходів', plan: 48000, fact: 44600 },
-            { category: 'Електроенергія місць загального користування (МЗК)', plan: 36000, fact: 34150 },
-            { category: 'Технічне обслуговування мереж / ДВК', plan: 42000, fact: 35800 },
-            { category: 'Резервний фонд (відрахування на аварійні роботи)', plan: 30000, fact: 26450 },
-            { category: 'Управління (бухгалтерія, банківське обслуговування, пошта)', plan: 60000, fact: 52000 }
-        ];
+  <!-- Footer -->
+  <footer>
+    <strong>ОСББ «МЕТАЛУРГ-2016»</strong> • Демонстраційний прототип порталу прозорості фінансів.
+    Дані є показовими; голоси та демо-оплати зберігаються локально у вашому браузері (<code>localStorage</code>).
+  </footer>
 
-        const EXPENSES = [
-            {
-                id: 'exp-1',
-                date: '23.12.2026',
-                month: '12',
-                purpose: 'Планова перевірка та обстеження димових і вентиляційних каналів (ДВК), під’їзд № 1–2',
-                recipient: 'ФОП К******* М. В. (спеціалізована організація)',
-                fund: 'Основний фонд',
-                amount: 6400,
-                status: 'Оприлюднено після підтвердження',
-                docType: 'Акт виконаних робіт № 118',
-                docContent: `АКТ ВИКОНАНИХ РОБІТ № 118 від 23.12.2026\nЗамовник: ОСББ «МЕТАЛУРГ-2016» (вул. Чарівна, 4)\nВиконавець: ФОП [ПІБ приховано]\nРНОКПП: [**********]\n\nПредмет робіт: Перевірка тяги, прочищення та складання актів стану димових і вентиляційних каналів (ДВК).\nКількість квартир / каналів: згідно з відомостями огляду.\nЗагальна вартість: 6 400,00 грн (без ПДВ).\n\nОплачено з поточного рахунку ОСББ: платіжне доручення № 412.\nПідпис виконавця: [приховано]\nПідпис замовника: [приховано]`
-            },
-            {
-                id: 'exp-2',
-                date: '18.12.2026',
-                month: '12',
-                purpose: 'Оплата за спожиту електроенергію в МЗК (освітлення під’їздів) за листопад 2026 р.',
-                recipient: 'ТОВ «Постачальник енергетичних послуг»',
-                fund: 'Основний фонд',
-                amount: 3120,
-                status: 'Оприлюднено після підтвердження',
-                docType: 'Рахунок № 88412 / Квитанція',
-                docContent: `РАХУНОК-ФАКТУРА № 88412 від 10.12.2026\nПостачальник: ТОВ «Постачальник енергетичних послуг»\nСпоживач: ОСББ «МЕТАЛУРГ-2016»\nПеріод: 01.11.2026 – 30.11.2026\nПоказники лічильника МЗК: [згідно з актом звірки]\nСума до сплати: 3 120,00 грн.\nСтатус: Сплачено 18.12.2026 (Квитанція банку № 90211).`
-            },
-            {
-                id: 'exp-3',
-                date: '05.12.2026',
-                month: '12',
-                purpose: 'Закупівля LED-світильників із датчиками руху для під’їздів (12 шт.)',
-                recipient: 'ТОВ «Кам’янське-Електро»',
-                fund: 'Ремонтний фонд',
-                amount: 7850,
-                status: 'Оприлюднено після підтвердження',
-                docType: 'Видаткова накладна № 504',
-                docContent: `ВИДАТКОВА НАКЛАДНА № 504 від 05.12.2026\nПостачальник: ТОВ «Кам’янське-Електро»\nПокупець: ОСББ «МЕТАЛУРГ-2016»\n\n1. Світильник LED 18W з датчиком руху — 12 шт. × 620,00 грн = 7 440,00 грн\n2. Монтажні комплекти та кріплення — 410,00 грн\n\nРазом: 7 850,00 грн.\nВідповідальна особа: [ПІБ приховано].`
-            },
-            {
-                id: 'exp-4',
-                date: '27.11.2026',
-                month: '11',
-                purpose: 'Аварійний ремонт ділянки трубопроводу холодного водопостачання в підвальному приміщенні',
-                recipient: 'ФОП Т******* О. І. (сантехнічні роботи)',
-                fund: 'Резервний фонд',
-                amount: 4200,
-                status: 'Оприлюднено після підтвердження',
-                docType: 'Акт № 44 + Фотофіксація',
-                docContent: `АКТ ВИКОНАНИХ АВАРІЙНИХ РОБІТ № 44 від 27.11.2026\nОб’єкт: підвал, стояк № 2 (вул. Чарівна, 4)\nВиконавець: ФОП [ПІБ приховано]\n\nОпис: заміна пошкодженої ділянки труби Ø50, встановлення ремонтної муфти, опресування системи.\nДжерело фінансування: Резервний фонд ОСББ.\nСума: 4 200,00 грн.`
-            },
-            {
-                id: 'exp-5',
-                date: '15.11.2026',
-                month: '11',
-                purpose: 'Прибирання сходових кліток та прибудинкової території (листопад 2026 р.)',
-                recipient: 'Виконавець за договором ЦПХ (ПД захищено)',
-                fund: 'Основний фонд',
-                amount: 7200,
-                status: 'Оприлюднено після підтвердження',
-                docType: 'Акт приймання-передачі послуг',
-                docContent: `АКТ ПРИЙМАННЯ-ПЕРЕДАЧІ ПОСЛУГ від 15.11.2026\nЗамовник: ОСББ «МЕТАЛУРГ-2016»\nВиконавець: [ПІБ, адреса, РНОКПП приховано]\n\nОбсяг: регулярне вологе та сухе прибирання під’їздів № 1–2 та прибирання листя на прибудинковій території.\nНараховано до виплати: 7 200,00 грн.`
-            },
-            {
-                id: 'exp-6',
-                date: '22.10.2026',
-                month: '10',
-                purpose: 'Ревізія внутрішньобудинкової електрощитової та підтяжка контактів',
-                recipient: 'ТОВ «ЕнергоСервіс-Дніпро»',
-                fund: 'Ремонтний фонд',
-                amount: 9600,
-                status: 'Оприлюднено після підтвердження',
-                docType: 'Договір № 29 + Акт',
-                docContent: `ДОГОВІР № 29 / АКТ ВИКОНАНИХ РОБІТ від 22.10.2026\nПідрядник: ТОВ «ЕнергоСервіс-Дніпро»\nРоботи: планова ревізія ВРП-0,4 кВ, перевірка автоматів, заміна 3-х клемних колодок.\nВартість робіт і матеріалів: 9 600,00 грн.\nГарантійний термін: 12 місяців.`
-            }
-        ];
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="font-size:17px;font-weight:700;color:#0f172a;">Деталі</h3>
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="Закрити">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
 
-        const REPAIRS = [
-            {
-                title: 'Обслуговування ДВК (перевірка та прочищення)',
-                description: 'Планове обстеження димових та вентиляційних каналів у квартирах і місцях загального користування з видачею актів.',
-                cost: '14 500 ₴',
-                source: 'Основний фонд',
-                deadline: 'Грудень 2026',
-                status: 'В роботі',
-                progress: 75,
-                badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
-                barClass: 'bg-amber-500'
-            },
-            {
-                title: 'Ревізія внутрішньобудинкових мереж',
-                description: 'Огляд інженерних мереж (вода, водовідведення, електрика) у підвалі та на технічних поверхах, підготовка до зими.',
-                cost: '18 200 ₴',
-                source: 'Ремонтний фонд',
-                deadline: 'Жовтень 2026',
-                status: 'Виконано',
-                progress: 100,
-                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-                barClass: 'bg-emerald-500'
-            },
-            {
-                title: 'Модернізація освітлення під’їздів (LED)',
-                description: 'Заміна застарілих ламп на енергозберігаючі LED-світильники з датчиками руху на сходових клітках 1–5 поверхів.',
-                cost: '12 000 ₴',
-                source: 'Ремонтний фонд',
-                deadline: 'Лютий 2027',
-                status: 'Заплановано',
-                progress: 25,
-                badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
-                barClass: 'bg-slate-400'
-            }
-        ];
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
-        const DOCUMENTS = [
-            {
-                id: 'doc-1',
-                category: 'Протоколи загальних зборів',
-                number: 'Протокол № 12',
-                date: '15.01.2026',
-                title: 'Затвердження кошторису та розміру внесків на 2026 рік',
-                desc: 'Рішення співвласників щодо плану надходжень, статей витрат та відрахувань у ремонтний і резервний фонди.',
-                body: `ПРОТОКОЛ № 12 ЗАГАЛЬНИХ ЗБОРІВ СПІВВЛАСНИКІВ\nОСББ «МЕТАЛУРГ-2016» (вул. Чарівна, 4, м. Кам'янське)\nДата: 15.01.2026\n\nПорядок денний:\n1. Затвердження звіту за 2025 рік.\n2. Затвердження кошторису на 2026 рік (300 000,00 грн).\n3. Затвердження плану поточних ремонтів та ТО інженерних мереж.\n\nГолосування: «ЗА» — більшістю голосів згідно з листками письмового опитування.\nПерсональні дані співвласників у листках опитування приховано.`
-            },
-            {
-                id: 'doc-2',
-                category: 'Рішення правління',
-                number: 'Рішення № 08/26',
-                date: '02.12.2026',
-                title: 'Про проведення закупівлі LED-світильників та графік огляду ДВК',
-                desc: 'Вибір постачальника, погодження кошторисної вартості та строків виконання робіт.',
-                body: `РІШЕННЯ ПРАВЛІННЯ № 08/26 від 02.12.2026\n\nУхвалили:\n1. Погодити закупівлю 12 LED-світильників із датчиками руху на суму до 8 000 грн за рахунок ремонтного фонду.\n2. Доручити організувати планову перевірку димовентиляційних каналів (ДВК) та оприлюднити акти на порталі після завершення.`
-            },
-            {
-                id: 'doc-3',
-                category: 'Фінансові звіти',
-                number: 'Звіт Q3-2026',
-                date: '10.10.2026',
-                title: 'Квартальний фінансовий звіт за III квартал 2026 року',
-                desc: 'Зведення надходжень, фактичних витрат, залишків на рахунках та стану дебіторської заборгованості.',
-                body: `ФІНАНСОВИЙ ЗВІТ ЗА III КВАРТАЛ 2026 РОКУ\nОСББ «МЕТАЛУРГ-2016»\n\nЗалишок на початок кварталу: 118 300,00 грн\nНадійшло внесків: 74 200,00 грн\nФактичні витрати: 61 450,00 грн\nЗалишок на кінець кварталу: 131 050,00 грн\n\nДеталізація кожної операції доступна у розділі «Реєстр витрат».`
-            },
-            {
-                id: 'doc-4',
-                category: 'Договори та акти виконаних робіт',
-                number: 'Договір № 29',
-                date: '22.10.2026',
-                title: 'Договір на ревізію електрощитової (ТОВ «ЕнергоСервіс-Дніпро»)',
-                desc: 'Повний текст договору та акт виконаних робіт (банківські реквізити й підписи приховано).',
-                body: `ДОГОВІР ПІДРЯДУ № 29 від 22.10.2026\nЗамовник: ОСББ «МЕТАЛУРГ-2016»\nВиконавець: ТОВ «ЕнергоСервіс-Дніпро»\n\nПредмет: комплексна ревізія ВРП-0,4 кВ та заміна зношених елементів.\nСума договору: 9 600,00 грн.\nСтатус: Виконано, акт підписано.\n[Підписи та персональні дані приховано].`
-            }
-        ];
+  <script>
+    // =========================================================================
+    // DATA & STATE (neutralized — no personal surname)
+    // =========================================================================
+    const TABS = [
+      { id: 'dashboard', label: 'Головна', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>' },
+      { id: 'budget', label: 'Кошторис та фонди', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>' },
+      { id: 'expenses', label: 'Реєстр витрат', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>' },
+      { id: 'repairs', label: 'Планові ремонти', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' },
+      { id: 'documents', label: 'Документи та протоколи', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>' },
+      { id: 'voting', label: 'Голосування', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>' },
+      { id: 'payments', label: 'Оплата внесків', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>' }
+    ];
 
-        const DOC_CATEGORIES = ['Усі', 'Протоколи загальних зборів', 'Рішення правління', 'Фінансові звіти', 'Договори та акти виконаних робіт'];
-        let currentDocCategory = 'Усі';
-        let currentTab = 'dashboard';
+    const OWNERS = [
+      { id: 'apt8', label: 'Співвласник кв. № 8', apt: '8', area: 54.2, account: '0008-М2016', balance: 487.80 },
+      { id: 'apt12', label: 'Співвласник кв. № 12', apt: '12', area: 68.0, account: '0012-М2016', balance: 612.00 },
+      { id: 'apt24', label: 'Співвласник кв. № 24', apt: '24', area: 42.5, account: '0024-М2016', balance: 382.50 }
+    ];
 
-        // ============================================================
-        // ДАНИ ДЛЯ Е-ГОЛОСУВАННЯ ТА ОСОБИСТИХ РАХУНКІВ
-        // ============================================================
+    const FUNDS = [
+      { name: 'Основний фонд (утримання)', balance: 142500, plan: 480000, fact: 451200, color: '#059669' },
+      { name: 'Ремонтний фонд', balance: 96400, plan: 220000, fact: 168500, color: '#2563eb' },
+      { name: 'Резервний фонд', balance: 58300, plan: 60000, fact: 14800, color: '#d97706' }
+    ];
 
-        const STORAGE_KEY_VOTES = 'osbb_metalurg_2016_votes_v1';
-        const STORAGE_KEY_PAYMENTS = 'osbb_metalurg_2016_payments_v1';
+    const BUDGET_ITEMS = [
+      { article: 'Прибирання під’їздів та прибудинкової території', fund: 'Основний', plan: 144000, fact: 138000 },
+      { article: 'Освітлення місць загального користування', fund: 'Основний', plan: 68000, fact: 64200 },
+      { article: 'Технічне обслуговування ліфтів', fund: 'Основний', plan: 92000, fact: 89400 },
+      { article: 'Обстеження ДВК та газових мереж (план)', fund: 'Ремонтний', plan: 36000, fact: 18500 },
+      { article: 'Вивіз побутових відходів', fund: 'Основний', plan: 74000, fact: 72100 },
+      { article: 'Поточний ремонт покрівлі та під’їздів', fund: 'Ремонтний', plan: 120000, fact: 98000 },
+      { article: 'Банківське обслуговування та бухгалтерія', fund: 'Основний', plan: 42000, fact: 41200 }
+    ];
 
-        const CO_OWNERS = [
-            { id: 'apt-8', apt: 'Кв. № 8', owner: 'Співвласник кв. № 8', area: 64.5, account: '408-0008', maintenance: 645.00, targetFund: 320.00, dvkNote: 'Акт № 745 (600 грн) — на звірянні правління; одностороннє списання не застосовується' },
-            { id: 'apt-12', apt: 'Кв. № 12', owner: 'Коваленко О. В.', area: 48.2, account: '408-0012', maintenance: 482.00, targetFund: 240.00, dvkNote: 'Акт ДВК наявний, розбіжностей немає' },
-            { id: 'apt-19', apt: 'Кв. № 19', owner: 'Мельник І. П.', area: 71.0, account: '408-0019', maintenance: 710.00, targetFund: 355.00, dvkNote: 'Плановий огляд заплановано на січень 2027' }
-        ];
+    const EXPENSES = [
+      { id: 'EXP-108', date: '2026-12-23', month: '2026-12', fund: 'Основний', purpose: 'Технічне обстеження електромереж та освітлення (під’їзд № 2)', vendor: 'ФОП (знеособлено)', amount: 4500, doc: 'Акт № 214/12 від 23.12.2026' },
+      { id: 'EXP-107', date: '2026-12-18', month: '2026-12', fund: 'Основний', purpose: 'Щомісячне обслуговування ліфтового господарства', vendor: 'ТОВ «ЛіфтСервіс»', amount: 7450, doc: 'Рахунок № 8841 від 18.12.2026' },
+      { id: 'EXP-106', date: '2026-12-12', month: '2026-12', fund: 'Ремонтний', purpose: 'Заміна LED-світильників та датчиків руху (поверхи 1–5)', vendor: 'ФОП (знеособлено)', amount: 6820, doc: 'Акт № 198 від 12.12.2026' },
+      { id: 'EXP-105', date: '2026-11-28', month: '2026-11', fund: 'Основний', purpose: 'Вивіз твердих побутових відходів (листопад)', vendor: 'КП «ЕкоСервіс»', amount: 6150, doc: 'Акт № 11-28 від 28.11.2026' },
+      { id: 'EXP-104', date: '2026-11-19', month: '2026-11', fund: 'Резервний', purpose: 'Аварійна заміна ділянки запірної арматури в підвалі', vendor: 'ТОВ «ВодоТеплоМонтаж»', amount: 9400, doc: 'Акт № 407 від 19.11.2026' },
+      { id: 'EXP-103', date: '2026-11-05', month: '2026-11', fund: 'Ремонтний', purpose: 'Локальний ремонт примикання козирка над під’їздом № 1', vendor: 'ФОП (знеособлено)', amount: 14200, doc: 'Акт № 311 від 05.11.2026' }
+    ];
 
-        const TOTAL_BUILDING_AREA = 1240.0; // Загальна площа будинку (кв. м) для розрахунку кворуму
-        const QUORUM_THRESHOLD = 50.1;
+    const REPAIRS = [
+      { title: 'Планове обстеження ДВК та оформлення актів перевірки', source: 'Ремонтний фонд', budget: 36000, spent: 18500, status: 'У процесі', progress: 51, deadline: 'I кв. 2027' },
+      { title: 'Утеплення та герметизація міжпанельних швів (торці)', source: 'Ремонтний фонд', budget: 85000, spent: 68000, status: 'Виконується', progress: 80, deadline: 'II кв. 2027' },
+      { title: 'Заміна освітлення в під’їздах на LED із датчиками руху', source: 'Основний фонд', budget: 24000, spent: 24000, status: 'Виконано', progress: 100, deadline: 'Грудень 2026' },
+      { title: 'Ревізія вузлів водопостачання та теплового пункту', source: 'Резервний фонд', budget: 18000, spent: 9400, status: 'Заплановано', progress: 35, deadline: 'I кв. 2027' }
+    ];
 
-        const VOTING_TOPICS = [
-            {
-                id: 'vote-1',
-                status: 'ACTIVE',
-                deadline: 'до 15.01.2027',
-                title: 'Затвердження кошторису та договору ТО ВБСГ / ДВК на 2027 рік',
-                summary: 'Визначення відповідального підрядника за димовентиляційні канали та порядок надання актів співвласникам.',
-                baseVotes: {
-                    for: { count: 14, area: 612.5 },
-                    against: { count: 2, area: 96.0 },
-                    abstain: { count: 1, area: 54.0 }
-                }
-            },
-            {
-                id: 'vote-2',
-                status: 'ACTIVE',
-                deadline: 'до 25.01.2027',
-                title: 'Цільовий внесок на ремонт загальнобудинкових стояків (ремонтний фонд)',
-                summary: 'Формування цільового резерву для заміни зношених ділянок інженерних мереж у підвалі та під’їздах.',
-                baseVotes: {
-                    for: { count: 11, area: 495.0 },
-                    against: { count: 4, area: 198.5 },
-                    abstain: { count: 2, area: 88.0 }
-                }
-            },
-            {
-                id: 'vote-3',
-                status: 'CLOSED',
-                deadline: 'завершено 20.12.2026',
-                title: 'Затвердження порталу відкритої фінансової звітності ОСББ «МЕТАЛУРГ-2016»',
-                summary: 'Обов’язкова щомісячна публікація виписок, актів виконаних робіт та протоколів із захистом ПД.',
-                baseVotes: {
-                    for: { count: 22, area: 860.0 },
-                    against: { count: 1, area: 42.0 },
-                    abstain: { count: 1, area: 38.0 }
-                }
-            }
-        ];
+    const DOCUMENTS = [
+      { title: 'Кошторис ОСББ «МЕТАЛУРГ-2016» на 2026–2027 рр.', category: 'Фінансова звітність', date: '2026-12-01', code: 'КОШ-2026/01' },
+      { title: 'Протокол загальних зборів співвласників № 14', category: 'Протоколи', date: '2026-11-15', code: 'ПРТ-14' },
+      { title: 'Рішення правління щодо графіка огляду ДВК', category: 'Рішення правління', date: '2026-12-10', code: 'РП-2026/19' },
+      { title: 'Звіт про виконання кошторису за IV квартал 2026 р.', category: 'Фінансова звітність', date: '2026-12-26', code: 'ЗВ-2026-Q4' },
+      { title: 'Типовий договір на обслуговування ліфтового господарства', category: 'Договори', date: '2026-01-12', code: 'ДОГ-04/26' },
+      { title: 'Протокол ревізійної комісії № 6', category: 'Протоколи', date: '2026-10-20', code: 'ПРК-06' }
+    ];
 
-        let currentVoterId = 'apt-8';
-        let currentVotingFilter = 'ALL';
-        let votesState = loadVotesState();
+    const POLLS = [
+      {
+        id: 'poll-1',
+        title: 'Створити офіційний сайт відкритої фінансової звітності ОСББ «МЕТАЛУРГ-2016»',
+        desc: 'Публікація кошторису, залишків на рахунках, кожного платежу та копій актів із захистом персональних даних.',
+        status: 'Активне',
+        deadline: '15.01.2027',
+        baseFor: 1840.5,
+        baseAgainst: 112.0,
+        baseAbstain: 94.0,
+        totalArea: 3200.0
+      },
+      {
+        id: 'poll-2',
+        title: 'Затвердити єдиний річний договір на обслуговування та перевірку ДВК',
+        desc: 'Централізований огляд димових і вентиляційних каналів ліцензованим підрядником із фіксацією актів у реєстрі.',
+        status: 'Активне',
+        deadline: '20.01.2027',
+        baseFor: 1620.0,
+        baseAgainst: 195.5,
+        baseAbstain: 180.0,
+        totalArea: 3200.0
+      },
+      {
+        id: 'poll-3',
+        title: 'Перехід на LED-освітлення з датчиками руху в обох під’їздах',
+        desc: 'Очікувана економія електроенергії на місця загального користування до 35% на рік.',
+        status: 'Завершено',
+        deadline: '01.12.2026',
+        baseFor: 2410.0,
+        baseAgainst: 210.0,
+        baseAbstain: 140.0,
+        totalArea: 3200.0
+      }
+    ];
 
-        let currentAccountId = 'apt-8';
-        let currentPayMethod = 'card';
-        let paymentsState = loadPaymentsState();
+    const INITIAL_PAYMENTS = [
+      { id: 'PAY-2026-11', date: '2026-11-18', ownerId: 'apt8', amount: 487.80, period: 'Листопад 2026', method: 'Демо-картка (IBAN)', status: 'Сплачено' },
+      { id: 'PAY-2026-10', date: '2026-10-16', ownerId: 'apt8', amount: 487.80, period: 'Жовтень 2026', method: 'Демо-картка (IBAN)', status: 'Сплачено' }
+    ];
 
-        function loadVotesState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_VOTES);
-                return raw ? JSON.parse(raw) : {};
-            } catch (e) {
-                return {};
-            }
-        }
+    // Persistent Local State
+    const STORAGE_KEY = 'osbb_metalurg_2016_state_v2';
+    let state = {
+      activeTab: 'dashboard',
+      ownerId: 'apt8',
+      expenseFund: 'all',
+      expenseMonth: 'all',
+      expenseSearch: '',
+      docCategory: 'all',
+      pollFilter: 'all',
+      votes: {},
+      payments: INITIAL_PAYMENTS
+    };
 
-        function saveVotesState() {
-            try {
-                localStorage.setItem(STORAGE_KEY_VOTES, JSON.stringify(votesState));
-            } catch (e) {
-                // Ігноруємо помилки сховища в обмеженому режимі
-            }
-        }
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        state = {
+          ...state,
+          ownerId: saved.ownerId || 'apt8',
+          votes: saved.votes || {},
+          payments: Array.isArray(saved.payments) ? saved.payments : INITIAL_PAYMENTS
+        };
+      }
+    } catch (e) { /* ignore storage errors */ }
 
-        function loadPaymentsState() {
-            const defaults = {
-                'apt-8': [
-                    { tx: 'TX-202612-8041', date: '12.12.2026', method: 'Банківська картка', purpose: 'Внесок на утримання будинку (грудень 2026)', amount: 645.00 }
-                ],
-                'apt-12': [
-                    { tx: 'TX-202612-1209', date: '10.12.2026', method: 'Apple / Google Pay', purpose: 'Внесок на утримання будинку (грудень 2026)', amount: 482.00 }
-                ],
-                'apt-19': []
-            };
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_PAYMENTS);
-                return raw ? JSON.parse(raw) : defaults;
-            } catch (e) {
-                return defaults;
-            }
-        }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          ownerId: state.ownerId,
+          votes: state.votes,
+          payments: state.payments
+        }));
+      } catch (e) { /* ignore */ }
+    }
 
-        function savePaymentsState() {
-            try {
-                localStorage.setItem(STORAGE_KEY_PAYMENTS, JSON.stringify(paymentsState));
-            } catch (e) {
-                // Ігноруємо помилки сховища
-            }
-        }
+    function fmt(num) {
+      return Number(num).toLocaleString('uk-UA', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' грн';
+    }
 
-        // ============================================================
-        // РЕНДЕР ТА ЛОГІКА ГОЛОСУВАННЯ
-        // ============================================================
+    function getCurrentOwner() {
+      return OWNERS.find(o => o.id === state.ownerId) || OWNERS[0];
+    }
 
-        function initVoterSelect() {
-            const select = document.getElementById('voterSelect');
-            if (!select) return;
-            select.innerHTML = CO_OWNERS.map(o => `
-                <option value="${o.id}" ${o.id === currentVoterId ? 'selected' : ''}>
-                    ${o.apt} — ${o.owner} (${o.area} кв. м)
-                </option>
-            `).join('');
-            updateVoterMeta();
-        }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
 
-        function changeVoterProfile() {
-            currentVoterId = document.getElementById('voterSelect').value;
-            updateVoterMeta();
-            renderVoting();
-        }
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
 
-        function updateVoterMeta() {
-            const voter = CO_OWNERS.find(o => o.id === currentVoterId) || CO_OWNERS[0];
-            const share = ((voter.area / TOTAL_BUILDING_AREA) * 100).toFixed(2);
-            document.getElementById('voterMeta').innerHTML = `
-                <span>Вага голосу: <strong>${voter.area} кв. м</strong></span>
-                <span class="text-indigo-700 font-semibold">${share}% будинку</span>
-            `;
-        }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
 
-        function setVotingFilter(filter) {
-            currentVotingFilter = filter;
-            document.querySelectorAll('.vfilter-btn').forEach(btn => {
-                const active = btn.dataset.vfilter === filter;
-                btn.className = active
-                    ? 'vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-navy-900 text-white transition'
-                    : 'vfilter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition';
-            });
-            renderVoting();
-        }
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
 
-        function castVote(topicId, choice) {
-            const topic = VOTING_TOPICS.find(t => t.id === topicId);
-            if (!topic || topic.status !== 'ACTIVE') return;
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function renderNav() {
+      const nav = document.getElementById('navBar');
+      nav.innerHTML = TABS.map(t => `
+        <button type="button" class="nav-btn ${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">
+          ${t.icon}
+          <span>${t.label}</span>
+        </button>
+      `).join('');
+      const owner = getCurrentOwner();
+      document.getElementById('headerOwnerBadge').textContent = owner.label;
+    }
 
-            const voter = CO_OWNERS.find(o => o.id === currentVoterId) || CO_OWNERS[0];
-            if (!votesState[topicId]) votesState[topicId] = {};
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      renderNav();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-            const txCode = `VOTE-${Date.now().toString().slice(-6)}`;
-            votesState[topicId][voter.id] = {
-                choice,
-                area: voter.area,
-                owner: voter.owner,
-                apt: voter.apt,
-                timestamp: new Date().toLocaleString('uk-UA'),
-                txCode
-            };
-            saveVotesState();
-            renderVoting();
+    function renderApp() {
+      const root = document.getElementById('appRoot');
+      switch (state.activeTab) {
+        case 'dashboard': root.innerHTML = renderDashboard(); break;
+        case 'budget': root.innerHTML = renderBudget(); break;
+        case 'expenses': root.innerHTML = renderExpenses(); break;
+        case 'repairs': root.innerHTML = renderRepairs(); break;
+        case 'documents': root.innerHTML = renderDocuments(); break;
+        case 'voting': root.innerHTML = renderVoting(); break;
+        case 'payments': root.innerHTML = renderPayments(); break;
+        default: root.innerHTML = renderDashboard();
+      }
+    }
 
-            const choiceLabel = choice === 'for' ? 'ЗА' : choice === 'against' ? 'ПРОТИ' : 'УТРИМАВСЯ';
-            showModal(
-                `Протокол голосування • ${txCode}`,
-                `${topic.title}`,
-                `ЗАФІКСОВАНО ЕЛЕКТРОННИЙ ГОЛОС (ДЕМО)\n\nПитання: ${topic.title}\nСпіввласник: ${voter.owner} (${voter.apt}, площа ${voter.area} кв. м)\nОбраний варіант: ${choiceLabel}\nЧас фіксації: ${votesState[topicId][voter.id].timestamp}\nКод протоколу: ${txCode}\n\nПримітка: Для офіційного зарахування у протокол загальних зборів потрібна верифікація особи згідно із законодавством.`
-            );
-        }
+    // =========================================================================
+    // 1. DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      const totalBalance = FUNDS.reduce((s, f) => s + f.balance, 0);
+      const totalPlan = FUNDS.reduce((s, f) => s + f.plan, 0);
+      const totalFact = FUNDS.reduce((s, f) => s + f.fact, 0);
+      const execPct = Math.round((totalFact / totalPlan) * 100);
 
-        function resetVotingDemo() {
-            votesState = {};
-            saveVotesState();
-            renderVoting();
-        }
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Фінансова прозорість ОСББ</h1>
+            <p class="section-desc">Відкритий моніторинг надходжень, витрат, фондів та підтвердних документів за 2026 рік.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('expenses')">Усі витрати →</button>
+            <button type="button" class="btn btn-emerald btn-sm" onclick="switchTab('payments')">Оплатити внесок</button>
+          </div>
+        </div>
 
-        function renderVoting() {
-            const list = document.getElementById('votingList');
-            if (!list) return;
+        <div class="grid-4">
+          <div class="card">
+            <div class="kpi-label">Залишок на рахунках</div>
+            <div class="kpi-value">${fmt(totalBalance)}</div>
+            <div class="kpi-note text-emerald">● 3 цільові фонди</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Річний план витрат</div>
+            <div class="kpi-value">${fmt(totalPlan)}</div>
+            <div class="kpi-note text-muted">Затверджено зборами</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Фактично витрачено</div>
+            <div class="kpi-value">${fmt(totalFact)}</div>
+            <div class="kpi-note text-blue">${execPct}% виконання плану</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Активні голосування</div>
+            <div class="kpi-value">${POLLS.filter(p => p.status === 'Активне').length}</div>
+            <div class="kpi-note text-amber" style="cursor:pointer;" onclick="switchTab('voting')">Перейти до голосування →</div>
+          </div>
+        </div>
 
-            const filtered = VOTING_TOPICS.filter(t => currentVotingFilter === 'ALL' || t.status === currentVotingFilter);
-
-            list.innerHTML = filtered.map(topic => {
-                const topicVotes = votesState[topic.id] || {};
-                const userVote = topicVotes[currentVoterId] || null;
-
-                // Агрегація базових голосів + збережених у localStorage
-                const agg = {
-                    for: { count: topic.baseVotes.for.count, area: topic.baseVotes.for.area },
-                    against: { count: topic.baseVotes.against.count, area: topic.baseVotes.against.area },
-                    abstain: { count: topic.baseVotes.abstain.count, area: topic.baseVotes.abstain.area }
-                };
-
-                Object.values(topicVotes).forEach(v => {
-                    if (agg[v.choice]) {
-                        agg[v.choice].count += 1;
-                        agg[v.choice].area += Number(v.area) || 0;
-                    }
-                });
-
-                const totalArea = agg.for.area + agg.against.area + agg.abstain.area;
-                const quorumPct = Math.min(100, (totalArea / TOTAL_BUILDING_AREA) * 100);
-                const quorumOk = quorumPct >= QUORUM_THRESHOLD;
-
-                const pctFor = totalArea > 0 ? ((agg.for.area / totalArea) * 100).toFixed(1) : '0.0';
-                const pctAgainst = totalArea > 0 ? ((agg.against.area / totalArea) * 100).toFixed(1) : '0.0';
-                const pctAbstain = totalArea > 0 ? ((agg.abstain.area / totalArea) * 100).toFixed(1) : '0.0';
-
-                const isActive = topic.status === 'ACTIVE';
-
-                return `
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isActive ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200'}">
-                                        ${isActive ? 'Активне опитування' : 'Завершено'}
-                                    </span>
-                                    <span class="text-xs text-slate-500">${topic.deadline}</span>
-                                </div>
-                                <h2 class="text-base sm:text-lg font-bold text-slate-900">${topic.title}</h2>
-                                <p class="text-sm text-slate-600 mt-1">${topic.summary}</p>
-                            </div>
-                            <div class="shrink-0 text-left sm:text-right bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
-                                <div class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Кворум площі</div>
-                                <div class="text-sm font-bold ${quorumOk ? 'text-emerald-700' : 'text-amber-700'}">
-                                    ${quorumPct.toFixed(1)}% ${quorumOk ? '• Досягнуто' : '• Потрібно 50.1%'}
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Шкала розподілу за площею -->
-                        <div class="space-y-2">
-                            <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex">
-                                <div class="bg-emerald-500 h-full transition-all" style="width: ${pctFor}%" title="За: ${pctFor}%"></div>
-                                <div class="bg-rose-500 h-full transition-all" style="width: ${pctAgainst}%" title="Проти: ${pctAgainst}%"></div>
-                                <div class="bg-amber-400 h-full transition-all" style="width: ${pctAbstain}%" title="Утримався: ${pctAbstain}%"></div>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                                <div class="flex items-center justify-between bg-emerald-50/60 border border-emerald-100 rounded-xl px-3 py-2">
-                                    <span class="font-semibold text-emerald-800">За</span>
-                                    <span class="text-slate-700"><strong>${pctFor}%</strong> (${agg.for.area.toFixed(1)} м² / ${agg.for.count} гол.)</span>
-                                </div>
-                                <div class="flex items-center justify-between bg-rose-50/60 border border-rose-100 rounded-xl px-3 py-2">
-                                    <span class="font-semibold text-rose-800">Проти</span>
-                                    <span class="text-slate-700"><strong>${pctAgainst}%</strong> (${agg.against.area.toFixed(1)} м² / ${agg.against.count} гол.)</span>
-                                </div>
-                                <div class="flex items-center justify-between bg-amber-50/60 border border-amber-100 rounded-xl px-3 py-2">
-                                    <span class="font-semibold text-amber-800">Утримався</span>
-                                    <span class="text-slate-700"><strong>${pctAbstain}%</strong> (${agg.abstain.area.toFixed(1)} м² / ${agg.abstain.count} гол.)</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Кнопки голосування -->
-                        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="text-xs text-slate-600">
-                                ${userVote
-                                    ? `Ваш голос зафіксовано: <strong class="text-slate-900">${userVote.choice === 'for' ? 'ЗА' : userVote.choice === 'against' ? 'ПРОТИ' : 'УТРИМАВСЯ'}</strong> (${userVote.txCode})`
-                                    : 'Ви ще не проголосували за обраним рахунком.'}
-                            </div>
-                            <div class="flex flex-wrap gap-2">
-                                <button ${!isActive ? 'disabled' : ''} onclick="castVote('${topic.id}', 'for')"
-                                    class="px-4 py-2 rounded-xl text-xs font-semibold transition border ${userVote?.choice === 'for' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-emerald-700 border-emerald-300 hover:bg-emerald-50'} disabled:opacity-50">
-                                    За
-                                </button>
-                                <button ${!isActive ? 'disabled' : ''} onclick="castVote('${topic.id}', 'against')"
-                                    class="px-4 py-2 rounded-xl text-xs font-semibold transition border ${userVote?.choice === 'against' ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-rose-700 border-rose-300 hover:bg-rose-50'} disabled:opacity-50">
-                                    Проти
-                                </button>
-                                <button ${!isActive ? 'disabled' : ''} onclick="castVote('${topic.id}', 'abstain')"
-                                    class="px-4 py-2 rounded-xl text-xs font-semibold transition border ${userVote?.choice === 'abstain' ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-amber-800 border-amber-300 hover:bg-amber-50'} disabled:opacity-50">
-                                    Утримався
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            lucide.createIcons();
-        }
-
-        // ============================================================
-        // РЕНДЕР ТА ЛОГІКА ОПЛАТИ ВНЕСКІВ
-        // ============================================================
-
-        function initAccountSelect() {
-            const select = document.getElementById('accountSelect');
-            if (!select) return;
-            select.innerHTML = CO_OWNERS.map(o => `
-                <option value="${o.id}" ${o.id === currentAccountId ? 'selected' : ''}>
-                    ${o.apt} • Р/р ${o.account} (${o.owner})
-                </option>
-            `).join('');
-            renderPaymentsModule();
-        }
-
-        function changeAccountProfile() {
-            currentAccountId = document.getElementById('accountSelect').value;
-            renderPaymentsModule();
-        }
-
-        function selectPayMethod(method) {
-            currentPayMethod = method;
-            document.querySelectorAll('.pay-method-btn').forEach(btn => {
-                const selected = btn.dataset.method === method;
-                btn.className = selected
-                    ? 'pay-method-btn p-3 rounded-xl border-2 border-navy-900 bg-slate-50 text-left transition' + (method === 'iban' ? ' col-span-2' : '')
-                    : 'pay-method-btn p-3 rounded-xl border border-slate-200 bg-white text-left transition' + (btn.dataset.method === 'iban' ? ' col-span-2' : '');
-            });
-        }
-
-        function getAccountBalanceData(acc) {
-            const history = paymentsState[acc.id] || [];
-            const paidTotal = history.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-            const baseDue = acc.maintenance + acc.targetFund;
-            const remaining = Math.max(0, baseDue - paidTotal);
-            return { history, paidTotal, baseDue, remaining };
-        }
-
-        function renderPaymentsModule() {
-            const acc = CO_OWNERS.find(o => o.id === currentAccountId) || CO_OWNERS[0];
-            const { history, paidTotal, remaining } = getAccountBalanceData(acc);
-
-            document.getElementById('accountCard').innerHTML = `
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
-                    <div>
-                        <div class="text-xs text-slate-500">Особовий рахунок № ${acc.account}</div>
-                        <div class="text-lg font-bold text-slate-900">${acc.apt} — ${acc.owner} (${acc.area} кв. м)</div>
-                    </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold ${remaining === 0 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-800 border border-amber-200'}">
-                        ${remaining === 0 ? 'Сплачено повністю' : `До сплати: ${remaining.toFixed(2)} ₴`}
-                    </span>
+        <div class="grid-2 mt-20">
+          <div class="card">
+            <h2 style="font-size:16px;font-weight:700;margin-bottom:16px;">Виконання фондів (План vs Факт)</h2>
+            ${FUNDS.map(f => {
+              const pct = Math.min(100, Math.round((f.fact / f.plan) * 100));
+              return `
+                <div class="chart-row">
+                  <div class="chart-meta">
+                    <span>${f.name}</span>
+                    <span class="text-muted">${pct}%</span>
+                  </div>
+                  <div class="bar-track">
+                    <div class="bar-fill" style="width:${pct}%;background:${f.color};"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;">
+                    <span>Факт: ${fmt(f.fact)}</span>
+                    <span>План: ${fmt(f.plan)}</span>
+                  </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-sm">
-                    <div class="bg-slate-50 p-3.5 rounded-xl">
-                        <div class="text-xs text-slate-500">Утримання будинку</div>
-                        <div class="font-bold text-slate-900 mt-0.5">${acc.maintenance.toFixed(2)} ₴</div>
-                    </div>
-                    <div class="bg-slate-50 p-3.5 rounded-xl">
-                        <div class="text-xs text-slate-500">Цільовий фонд</div>
-                        <div class="font-bold text-slate-900 mt-0.5">${acc.targetFund.toFixed(2)} ₴</div>
-                    </div>
-                    <div class="bg-slate-50 p-3.5 rounded-xl">
-                        <div class="text-xs text-slate-500">Зараховано оплат</div>
-                        <div class="font-bold text-emerald-700 mt-0.5">${paidTotal.toFixed(2)} ₴</div>
-                    </div>
-                </div>
-                <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-start gap-2.5">
-                    <i data-lucide="file-check-2" class="w-4 h-4 text-slate-600 shrink-0 mt-0.5"></i>
-                    <div><strong>Звірка ДВК:</strong> ${acc.dvkNote}.</div>
-                </div>
-            `;
+              `;
+            }).join('')}
+          </div>
 
-            const amountInput = document.getElementById('payAmount');
-            const commentInput = document.getElementById('payComment');
-            if (amountInput) amountInput.value = remaining > 0 ? remaining.toFixed(2) : acc.maintenance.toFixed(2);
-            if (commentInput) commentInput.value = `Внесок ОСББ «МЕТАЛУРГ-2016», ${acc.apt}, р/р ${acc.account}`;
-
-            const tbody = document.getElementById('paymentsHistoryBody');
-            if (!tbody) return;
-
-            if (history.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 text-sm">Оплат за цим рахунком ще не зафіксовано.</td></tr>`;
-            } else {
-                tbody.innerHTML = history.map(item => `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="px-5 py-3.5 font-mono text-xs font-semibold text-navy-900 whitespace-nowrap">${item.tx}</td>
-                        <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">${item.date}</td>
-                        <td class="px-5 py-3.5 text-slate-700 text-xs whitespace-nowrap">${item.method}</td>
-                        <td class="px-5 py-3.5 text-slate-800">${item.purpose}</td>
-                        <td class="px-5 py-3.5 text-right font-bold text-emerald-700 whitespace-nowrap">${Number(item.amount).toFixed(2)} ₴</td>
-                        <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                            <button onclick="openReceiptModal('${item.tx}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-navy-900 hover:text-white transition">
-                                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Квитанція
-                            </button>
-                        </td>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h2 style="font-size:16px;font-weight:700;">Останні підтверджені витрати</h2>
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('expenses')">Реєстр</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Дата</th><th>Призначення</th><th class="text-right">Сума</th></tr></thead>
+                <tbody>
+                  ${EXPENSES.slice(0, 4).map(e => `
+                    <tr>
+                      <td style="white-space:nowrap;color:#64748b;font-size:12.5px;">${e.date}</td>
+                      <td>
+                        <div style="font-weight:600;">${e.purpose}</div>
+                        <div style="font-size:12px;color:#64748b;">${e.doc}</div>
+                      </td>
+                      <td class="text-right font-bold" style="white-space:nowrap;">${fmt(e.amount)}</td>
                     </tr>
-                `).join('');
-            }
-            lucide.createIcons();
-        }
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
-        function setPayPreset(type) {
-            const acc = CO_OWNERS.find(o => o.id === currentAccountId) || CO_OWNERS[0];
-            const { remaining } = getAccountBalanceData(acc);
-            const input = document.getElementById('payAmount');
-            input.value = type === 'maintenance' ? acc.maintenance.toFixed(2) : remaining.toFixed(2);
-        }
+    // =========================================================================
+    // 2. BUDGET & FUNDS
+    // =========================================================================
+    function renderBudget() {
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Кошторис та цільові фонди</h1>
+            <p class="section-desc">Розподіл залишків коштів і постатейне виконання затвердженого кошторису.</p>
+          </div>
+        </div>
 
-        function submitPayment(event) {
-            event.preventDefault();
-            const acc = CO_OWNERS.find(o => o.id === currentAccountId) || CO_OWNERS[0];
-            const amount = parseFloat(document.getElementById('payAmount').value);
-            const purpose = document.getElementById('payComment').value.trim();
-            if (!amount || amount <= 0) return;
+        <div class="grid-3">
+          ${FUNDS.map(f => `
+            <div class="card">
+              <div class="kpi-label">${f.name}</div>
+              <div class="kpi-value" style="color:${f.color};">${fmt(f.balance)}</div>
+              <div style="margin-top:12px;">
+                <div class="progress"><div class="progress-bar" style="width:${Math.round((f.fact/f.plan)*100)}%;background:${f.color};"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-top:6px;">
+                  <span>Використано: ${fmt(f.fact)}</span>
+                  <span>План: ${fmt(f.plan)}</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
 
-            const methodLabels = {
-                card: 'Банківська картка',
-                wallet: 'Apple / Google Pay',
-                iban: 'Переказ за IBAN'
-            };
-
-            const tx = `TX-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
-            const record = {
-                tx,
-                date: new Date().toLocaleDateString('uk-UA'),
-                method: methodLabels[currentPayMethod] || 'Банківська картка',
-                purpose,
-                amount
-            };
-
-            if (!paymentsState[acc.id]) paymentsState[acc.id] = [];
-            paymentsState[acc.id].unshift(record);
-            savePaymentsState();
-            renderPaymentsModule();
-            openReceiptModal(tx);
-        }
-
-        function openReceiptModal(txCode) {
-            const acc = CO_OWNERS.find(o => o.id === currentAccountId) || CO_OWNERS[0];
-            const item = (paymentsState[acc.id] || []).find(r => r.tx === txCode);
-            if (!item) return;
-
-            showModal(
-                `Квитанція про оплату • ${item.tx}`,
-                `${acc.apt} • ${acc.owner}`,
-                `КВИТАНЦІЯ (ДЕМО-СИМУЛЯЦІЯ)\n\nНомер транзакції: ${item.tx}\nДата проведення: ${item.date}\nОтримувач: ОСББ «МЕТАЛУРГ-2016»\nIBAN: ${document.getElementById('ibanValue')?.textContent || 'UA453052990000026008012345678'}\nПлатник: ${acc.owner} (${acc.apt}, р/р ${acc.account})\nСпосіб оплати: ${item.method}\nПризначення: ${item.purpose}\nСума до зарахування: ${Number(item.amount).toFixed(2)} грн\n\nПримітка: Окремі витрати (зокрема ДВК за Актом № 745, 600 грн) не списуються автоматично без рішення/звірки.`
-            );
-        }
-
-        function copyIban() {
-            const iban = document.getElementById('ibanValue')?.textContent?.trim() || '';
-            const label = document.getElementById('copyIbanLabel');
-            const temp = document.createElement('textarea');
-            temp.value = iban;
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand('copy');
-                if (label) {
-                    label.textContent = 'Скопійовано';
-                    setTimeout(() => { label.textContent = 'Копіювати IBAN'; }, 1800);
-                }
-            } catch (e) {
-                // Ігноруємо помилку копіювання
-            }
-            document.body.removeChild(temp);
-        }
-
-        // ============================================================
-        // МОДАЛЬНЕ ВІКНО ПЕРЕГЛЯДУ ДОКУМЕНТІВ
-        // ============================================================
-
-        function openExpenseDoc(id) {
-            const exp = EXPENSES.find(e => e.id === id);
-            if (!exp) return;
-            showModal(exp.docType, `${exp.date} • ${exp.fund} • ${exp.amount.toLocaleString('uk-UA')} ₴`, exp.docContent);
-        }
-
-        function openRepoDoc(id) {
-            const doc = DOCUMENTS.find(d => d.id === id);
-            if (!doc) return;
-            showModal(`${doc.number} — ${doc.title}`, `${doc.date} • ${doc.category}`, doc.body);
-        }
-
-        function showModal(title, subtitle, bodyText) {
-            document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalSubtitle').textContent = subtitle;
-            document.getElementById('modalDocBody').innerHTML = bodyText.replace(/\n/g, '<br>');
-            const modal = document.getElementById('docModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            lucide.createIcons();
-        }
-
-        function closeDocModal() {
-            const modal = document.getElementById('docModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        function closeModalOnBackdrop(event) {
-            if (event.target.id === 'docModal') {
-                closeDocModal();
-            }
-        }
-
-        // Закриття модалки по клавіші Escape
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeDocModal();
-        });
-
-        // ============================================================
-        // НАВІГАЦІЯ ТА РЕНДЕР РОЗДІЛІВ ПОРТАЛУ
-        // ============================================================
-
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobileMenu');
-            if (!menu) return;
-            menu.classList.toggle('hidden');
-            lucide.createIcons();
-        }
-
-        function renderNav() {
-            const desktopNav = document.getElementById('desktopNav');
-            const mobileMenu = document.getElementById('mobileMenu');
-
-            if (desktopNav) {
-                desktopNav.innerHTML = NAV_ITEMS.map(item => {
-                    const isActive = currentTab === item.id;
-                    return `
-                        <button type="button" onclick="switchTab('${item.id}')"
-                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition ${isActive ? 'tab-active shadow-sm' : 'tab-inactive'}">
-                            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-                            ${item.label}
-                        </button>
-                    `;
-                }).join('');
-            }
-
-            if (mobileMenu) {
-                mobileMenu.innerHTML = NAV_ITEMS.map(item => {
-                    const isActive = currentTab === item.id;
-                    return `
-                        <button type="button" onclick="switchTab('${item.id}'); toggleMobileMenu();"
-                            class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${isActive ? 'tab-active' : 'tab-inactive'}">
-                            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-                            ${item.label}
-                        </button>
-                    `;
-                }).join('');
-            }
-
-            lucide.createIcons();
-        }
-
-        function switchTab(tabId) {
-            if (!NAV_ITEMS.some(item => item.id === tabId)) return;
-            currentTab = tabId;
-
-            NAV_ITEMS.forEach(item => {
-                const section = document.getElementById(`section-${item.id}`);
-                if (section) {
-                    section.classList.toggle('hidden', item.id !== tabId);
-                }
-            });
-
-            renderNav();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderDashboard() {
-            const chartContainer = document.getElementById('dashboardChartContainer');
-            if (chartContainer) {
-                const maxPlan = Math.max(...BUDGET_ITEMS.map(b => b.plan), 1);
-                chartContainer.innerHTML = BUDGET_ITEMS.map(item => {
-                    const planPct = (item.plan / maxPlan) * 100;
-                    const factPct = Math.min(100, (item.fact / maxPlan) * 100);
-                    const ratio = ((item.fact / item.plan) * 100).toFixed(1);
-                    return `
-                        <div class="space-y-1.5">
-                            <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
-                                <span class="font-medium text-slate-800 truncate">${item.category}</span>
-                                <span class="text-slate-500 shrink-0 font-mono">${item.fact.toLocaleString('uk-UA')} / ${item.plan.toLocaleString('uk-UA')} ₴ (${ratio}%)</span>
-                            </div>
-                            <div class="relative h-3 rounded-full bg-slate-100 overflow-hidden">
-                                <div class="absolute inset-y-0 left-0 bg-slate-200 rounded-full" style="width: ${planPct}%"></div>
-                                <div class="absolute inset-y-0 left-0 bg-emerald-500 rounded-full" style="width: ${factPct}%"></div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            const recentList = document.getElementById('recentTransactionsList');
-            if (recentList) {
-                recentList.innerHTML = EXPENSES.slice(0, 4).map(exp => `
-                    <button type="button" onclick="openExpenseDoc('${exp.id}')"
-                        class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition flex items-start justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="text-xs text-slate-400">${exp.date} • ${exp.fund}</div>
-                            <div class="text-sm font-semibold text-slate-900 truncate mt-0.5">${exp.purpose}</div>
-                            <div class="text-xs text-slate-500 mt-0.5">${exp.docType}</div>
-                        </div>
-                        <div class="text-sm font-bold text-slate-900 whitespace-nowrap">${exp.amount.toLocaleString('uk-UA')} ₴</div>
-                    </button>
-                `).join('');
-            }
-        }
-
-        function renderBudgetTable() {
-            const tbody = document.getElementById('budgetTableBody');
-            if (!tbody) return;
-
-            tbody.innerHTML = BUDGET_ITEMS.map(item => {
-                const diff = item.plan - item.fact;
-                const pct = ((item.fact / item.plan) * 100).toFixed(1);
-                return `
-                    <tr class="hover:bg-slate-50 transition">
-                        <td class="px-5 py-3.5 font-medium text-slate-900">${item.category}</td>
-                        <td class="px-5 py-3.5 text-right text-slate-600 whitespace-nowrap">${item.plan.toLocaleString('uk-UA')} ₴</td>
-                        <td class="px-5 py-3.5 text-right font-semibold text-slate-900 whitespace-nowrap">${item.fact.toLocaleString('uk-UA')} ₴</td>
-                        <td class="px-5 py-3.5 text-right ${diff >= 0 ? 'text-emerald-700' : 'text-rose-700'} whitespace-nowrap">${diff.toLocaleString('uk-UA')} ₴</td>
-                        <td class="px-5 py-3.5 text-right font-mono text-xs text-slate-700 whitespace-nowrap">${pct}%</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderExpenses() {
-            const tbody = document.getElementById('expensesTableBody');
-            if (!tbody) return;
-
-            const query = (document.getElementById('expenseSearch')?.value || '').trim().toLowerCase();
-            const fundFilter = document.getElementById('expenseFundFilter')?.value || 'ALL';
-            const monthFilter = document.getElementById('expenseMonthFilter')?.value || 'ALL';
-
-            const filtered = EXPENSES.filter(exp => {
-                const matchesQuery = !query ||
-                    exp.purpose.toLowerCase().includes(query) ||
-                    exp.recipient.toLowerCase().includes(query) ||
-                    exp.docType.toLowerCase().includes(query);
-                const matchesFund = fundFilter === 'ALL' || exp.fund === fundFilter;
-                const matchesMonth = monthFilter === 'ALL' || exp.month === monthFilter;
-                return matchesQuery && matchesFund && matchesMonth;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-8 text-center text-slate-500 text-sm">За вибраними фільтрами витрат не знайдено.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(exp => `
-                <tr class="hover:bg-slate-50 transition">
-                    <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">${exp.date}</td>
-                    <td class="px-5 py-3.5 text-slate-900 font-medium">${exp.purpose}</td>
-                    <td class="px-5 py-3.5 text-slate-600 text-xs">${exp.recipient}</td>
-                    <td class="px-5 py-3.5 whitespace-nowrap">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">${exp.fund}</span>
-                    </td>
-                    <td class="px-5 py-3.5 text-right font-bold text-slate-900 whitespace-nowrap">${exp.amount.toLocaleString('uk-UA')} ₴</td>
-                    <td class="px-5 py-3.5 text-center whitespace-nowrap">
-                        <button type="button" onclick="openExpenseDoc('${exp.id}')"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-navy-900 hover:text-white transition">
-                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> ${exp.docType}
-                        </button>
-                    </td>
+        <div class="card mt-20">
+          <h2 style="font-size:16px;font-weight:700;margin-bottom:14px;">Постатейне виконання кошторису 2026</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Стаття витрат</th>
+                  <th>Фонд</th>
+                  <th class="text-right">План</th>
+                  <th class="text-right">Факт</th>
+                  <th class="text-right">Залишок</th>
+                  <th style="width:130px;">% виконання</th>
                 </tr>
-            `).join('');
+              </thead>
+              <tbody>
+                ${BUDGET_ITEMS.map(b => {
+                  const pct = Math.round((b.fact / b.plan) * 100);
+                  const left = b.plan - b.fact;
+                  return `
+                    <tr>
+                      <td style="font-weight:600;">${b.article}</td>
+                      <td><span class="badge badge-slate">${b.fund}</span></td>
+                      <td class="text-right">${fmt(b.plan)}</td>
+                      <td class="text-right font-bold">${fmt(b.fact)}</td>
+                      <td class="text-right text-emerald">${fmt(left)}</td>
+                      <td>
+                        <div class="progress"><div class="progress-bar" style="width:${Math.min(100, pct)}%;background:${pct > 95 ? '#d97706' : '#059669'};"></div></div>
+                        <div style="font-size:11.5px;color:#64748b;margin-top:3px;">${pct}%</div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
 
-            lucide.createIcons();
-        }
+    // =========================================================================
+    // 3. EXPENSES
+    // =========================================================================
+    function renderExpenses() {
+      const filtered = EXPENSES.filter(e => {
+        if (state.expenseFund !== 'all' && e.fund !== state.expenseFund) return false;
+        if (state.expenseMonth !== 'all' && e.month !== state.expenseMonth) return false;
+        if (state.expenseSearch && !(e.purpose + ' ' + e.doc + ' ' + e.vendor).toLowerCase().includes(state.expenseSearch.toLowerCase())) return false;
+        return true;
+      });
+      const total = filtered.reduce((s, e) => s + e.amount, 0);
 
-        function renderRepairs() {
-            const container = document.getElementById('repairsList');
-            if (!container) return;
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Реєстр витрат</h1>
+            <p class="section-desc">Кожна операція оприлюднюється з посиланням на підтвердні документи (із захистом персональних даних).</p>
+          </div>
+          <span class="badge badge-blue">Вибрано операцій: ${filtered.length} • ${fmt(total)}</span>
+        </div>
 
-            container.innerHTML = REPAIRS.map(repair => `
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
-                    <div class="space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${repair.badgeClass}">${repair.status}</span>
-                            <span class="text-xs text-slate-500">${repair.deadline}</span>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900">${repair.title}</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">${repair.description}</p>
-                    </div>
-                    <div class="space-y-2 pt-3 border-t border-slate-100">
-                        <div class="flex items-center justify-between text-xs text-slate-600">
-                            <span>${repair.source}</span>
-                            <span class="font-bold text-slate-900 text-sm">${repair.cost}</span>
-                        </div>
-                        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                            <div class="${repair.barClass} h-2 rounded-full" style="width: ${repair.progress}%"></div>
-                        </div>
-                    </div>
+        <div class="card">
+          <div class="filters">
+            <input class="input" type="text" placeholder="Пошук за призначенням або номером акта..." value="${state.expenseSearch}"
+              oninput="state.expenseSearch=this.value; renderApp();" style="min-width:250px;flex:1;" />
+            <select class="select" onchange="state.expenseFund=this.value; renderApp();">
+              <option value="all" ${state.expenseFund==='all'?'selected':''}>Усі фонди</option>
+              <option value="Основний" ${state.expenseFund==='Основний'?'selected':''}>Основний</option>
+              <option value="Ремонтний" ${state.expenseFund==='Ремонтний'?'selected':''}>Ремонтний</option>
+              <option value="Резервний" ${state.expenseFund==='Резервний'?'selected':''}>Резервний</option>
+            </select>
+            <select class="select" onchange="state.expenseMonth=this.value; renderApp();">
+              <option value="all" ${state.expenseMonth==='all'?'selected':''}>Усі місяці</option>
+              <option value="2026-12" ${state.expenseMonth==='2026-12'?'selected':''}>Грудень 2026</option>
+              <option value="2026-11" ${state.expenseMonth==='2026-11'?'selected':''}>Листопад 2026</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Фонд</th>
+                  <th>Призначення платежу</th>
+                  <th>Виконавець</th>
+                  <th class="text-right">Сума</th>
+                  <th class="text-right">Документ</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.length ? filtered.map(e => `
+                  <tr>
+                    <td style="white-space:nowrap;color:#64748b;">${e.date}</td>
+                    <td><span class="badge badge-slate">${e.fund}</span></td>
+                    <td style="font-weight:600;">${e.purpose}</td>
+                    <td style="color:#475569;">${e.vendor}</td>
+                    <td class="text-right font-bold" style="white-space:nowrap;">${fmt(e.amount)}</td>
+                    <td class="text-right">
+                      <button type="button" class="btn btn-outline btn-sm" onclick="viewExpenseDoc('${e.id}')">Переглянути</button>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:24px;">За обраними фільтрами операцій не знайдено.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function viewExpenseDoc(id) {
+      const e = EXPENSES.find(x => x.id === id);
+      if (!e) return;
+      openModal('Підтвердний документ — ' + e.id, `
+        <div style="display:grid;gap:10px;font-size:14px;">
+          <div><strong>Документ:</strong> ${e.doc}</div>
+          <div><strong>Дата операції:</strong> ${e.date}</div>
+          <div><strong>Фонд:</strong> ${e.fund}</div>
+          <div><strong>Призначення:</strong> ${e.purpose}</div>
+          <div><strong>Виконавець:</strong> ${e.vendor}</div>
+          <div><strong>Сума:</strong> <span class="text-emerald font-bold">${fmt(e.amount)}</span></div>
+          <div class="callout callout-blue mt-16">
+            <span>ℹ️ Персональні дані фізичних осіб приховано відповідно до Закону України «Про захист персональних даних». У демонстраційному режимі файл акта замінено карткою-резюме.</span>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 4. REPAIRS
+    // =========================================================================
+    function renderRepairs() {
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Планові ремонтні роботи</h1>
+            <p class="section-desc">Програма поточного та капітального ремонту, джерела фінансування та фактичний прогрес.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          ${REPAIRS.map(r => {
+            const badgeClass = r.status === 'Виконано' ? 'badge-emerald' : r.status === 'Заплановано' ? 'badge-slate' : 'badge-blue';
+            const barColor = r.status === 'Виконано' ? '#059669' : '#2563eb';
+            return `
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                  <h3 style="font-size:15.5px;font-weight:700;">${r.title}</h3>
+                  <span class="badge ${badgeClass}">${r.status}</span>
                 </div>
-            `).join('');
-        }
-
-        function renderDocFilters() {
-            const container = document.getElementById('docCategoryFilters');
-            if (!container) return;
-
-            container.innerHTML = DOC_CATEGORIES.map(category => {
-                const active = currentDocCategory === category;
-                return `
-                    <button type="button" onclick="selectDocCategory('${category.replace(/'/g, "\\'")}')"
-                        class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${active ? 'bg-navy-900 text-white' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'}">
-                        ${category}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectDocCategory(category) {
-            currentDocCategory = category;
-            renderDocFilters();
-            renderDocuments();
-        }
-
-        function renderDocuments() {
-            const container = document.getElementById('documentsList');
-            if (!container) return;
-
-            const filtered = DOCUMENTS.filter(doc => currentDocCategory === 'Усі' || doc.category === currentDocCategory);
-
-            container.innerHTML = filtered.map(doc => `
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between text-xs text-slate-500">
-                            <span class="font-semibold text-navy-900">${doc.number}</span>
-                            <span>${doc.date}</span>
-                        </div>
-                        <h3 class="text-base font-bold text-slate-900">${doc.title}</h3>
-                        <p class="text-sm text-slate-600">${doc.desc}</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-                        <span class="text-xs text-slate-500">${doc.category}</span>
-                        <button type="button" onclick="openRepoDoc('${doc.id}')"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-slate-800 transition">
-                            <i data-lucide="eye" class="w-3.5 h-3.5"></i> Переглянути
-                        </button>
-                    </div>
+                <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#64748b;margin-top:10px;">
+                  <span>Джерело: <strong>${r.source}</strong></span>
+                  <span>Термін: <strong>${r.deadline}</strong></span>
                 </div>
-            `).join('');
+                <div style="margin-top:14px;">
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px;">
+                    <span>Прогрес виконання</span>
+                    <span>${r.progress}%</span>
+                  </div>
+                  <div class="progress"><div class="progress-bar" style="width:${r.progress}%;background:${barColor};"></div></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:12px;padding-top:12px;border-top:1px solid #e2e8f0;">
+                  <span>Кошторис: <strong>${fmt(r.budget)}</strong></span>
+                  <span>Освоєно: <strong class="text-emerald">${fmt(r.spent)}</strong></span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
 
-            lucide.createIcons();
-        }
+    // =========================================================================
+    // 5. DOCUMENTS
+    // =========================================================================
+    function renderDocuments() {
+      const cats = ['all', 'Фінансова звітність', 'Протоколи', 'Рішення правління', 'Договори'];
+      const filtered = DOCUMENTS.filter(d => state.docCategory === 'all' || d.category === state.docCategory);
 
-        // Старт додатку
-        document.addEventListener('DOMContentLoaded', () => {
-            renderNav();
-            renderDashboard();
-            renderBudgetTable();
-            renderExpenses();
-            renderRepairs();
-            renderDocFilters();
-            renderDocuments();
-            initVoterSelect();
-            renderVoting();
-            initAccountSelect();
-            lucide.createIcons();
-        });
-    </script>
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Документи та протоколи</h1>
+            <p class="section-desc">Архів протоколів загальних зборів, рішень правління, звітів та чинних договорів.</p>
+          </div>
+        </div>
+
+        <div class="filters">
+          ${cats.map(c => `
+            <button type="button" class="btn btn-sm ${state.docCategory === c ? 'btn-primary' : 'btn-outline'}"
+              onclick="state.docCategory='${c}'; renderApp();">
+              ${c === 'all' ? 'Усі документи' : c}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="grid-2">
+          ${filtered.map(d => `
+            <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;">
+              <div>
+                <div style="font-size:14.5px;font-weight:700;">${d.title}</div>
+                <div style="font-size:12.5px;color:#64748b;margin-top:5px;">
+                  <span class="badge badge-slate" style="margin-right:6px;">${d.category}</span>
+                  Код: <strong>${d.code}</strong> • ${d.date}
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openModal('${d.title}', '<p style=&quot;font-size:14px;color:#334155;&quot;>Реєстраційний код: <strong>${d.code}</strong><br>Категорія: <strong>${d.category}</strong><br>Дата публікації: <strong>${d.date}</strong></p><div class=&quot;callout callout-blue mt-16&quot;><span>У робочій версії порталу тут відкриватиметься PDF-скан документа з урахуванням вимог захисту персональних даних.</span></div>')">Відкрити</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. VOTING
+    // =========================================================================
+    function renderVoting() {
+      const owner = getCurrentOwner();
+      const filtered = POLLS.filter(p => state.pollFilter === 'all' || p.status === state.pollFilter);
+
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Голосування співвласників</h1>
+            <p class="section-desc">Вага голосу розраховується пропорційно площі квартири (кворум: > 50% загальної площі будинку).</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label style="font-size:13px;color:#64748b;font-weight:600;">Профіль:</label>
+            <select class="select" onchange="changeOwner(this.value)">
+              ${OWNERS.map(o => `<option value="${o.id}" ${o.id===state.ownerId?'selected':''}>${o.label} (${o.area} м²)</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="filters">
+          <button type="button" class="btn btn-sm ${state.pollFilter==='all'?'btn-primary':'btn-outline'}" onclick="state.pollFilter='all';renderApp();">Усі питання</button>
+          <button type="button" class="btn btn-sm ${state.pollFilter==='Активне'?'btn-primary':'btn-outline'}" onclick="state.pollFilter='Активне';renderApp();">Активні</button>
+          <button type="button" class="btn btn-sm ${state.pollFilter==='Завершено'?'btn-primary':'btn-outline'}" onclick="state.pollFilter='Завершено';renderApp();">Завершені</button>
+        </div>
+
+        <div style="display:grid;gap:16px;">
+          ${filtered.map(p => {
+            const voteKey = `${p.id}_${owner.id}`;
+            const myChoice = state.votes[voteKey] || null;
+            let vFor = p.baseFor, vAgainst = p.baseAgainst, vAbstain = p.baseAbstain;
+            if (myChoice === 'for') vFor += owner.area;
+            if (myChoice === 'against') vAgainst += owner.area;
+            if (myChoice === 'abstain') vAbstain += owner.area;
+
+            const votedArea = vFor + vAgainst + vAbstain;
+            const quorumPct = Math.min(100, Math.round((votedArea / p.totalArea) * 100));
+            const forPct = votedArea ? Math.round((vFor / votedArea) * 100) : 0;
+            const isClosed = p.status !== 'Активне';
+
+            return `
+              <div class="card vote-card">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+                  <div>
+                    <h3 style="font-size:16px;font-weight:700;">${p.title}</h3>
+                    <p style="font-size:13.5px;color:#64748b;margin-top:4px;">${p.desc}</p>
+                  </div>
+                  <span class="badge ${isClosed ? 'badge-slate' : 'badge-emerald'}">${p.status} • до ${p.deadline}</span>
+                </div>
+
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px;">
+                    <span>Явка (кворум): ${votedArea.toFixed(1)} / ${p.totalArea.toFixed(0)} м²</span>
+                    <span>${quorumPct}% • «ЗА» ${forPct}%</span>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-bar" style="width:${quorumPct}%;background:#059669;"></div>
+                  </div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#64748b;margin-top:6px;">
+                    <span>✅ ЗА: <strong>${vFor.toFixed(1)} м²</strong></span>
+                    <span>❌ ПРОТИ: <strong>${vAgainst.toFixed(1)} м²</strong></span>
+                    <span>⚪ УТРИМАВСЯ: <strong>${vAbstain.toFixed(1)} м²</strong></span>
+                  </div>
+                </div>
+
+                <div class="vote-options">
+                  <button type="button" ${isClosed ? 'disabled' : ''} class="vote-opt-btn ${myChoice==='for'?'selected-for':''}" onclick="castVote('${p.id}','for')">ЗА (+${owner.area} м²)</button>
+                  <button type="button" ${isClosed ? 'disabled' : ''} class="vote-opt-btn ${myChoice==='against'?'selected-against':''}" onclick="castVote('${p.id}','against')">ПРОТИ (+${owner.area} м²)</button>
+                  <button type="button" ${isClosed ? 'disabled' : ''} class="vote-opt-btn ${myChoice==='abstain'?'selected-abstain':''}" onclick="castVote('${p.id}','abstain')">УТРИМАВСЯ</button>
+                </div>
+
+                ${myChoice ? `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#059669;font-weight:600;">
+                  <span>Ваш голос зафіксовано локально для профілю «${owner.label}».</span>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="showVoteProtocol('${p.id}')">Протокол голосу</button>
+                </div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function changeOwner(id) {
+      state.ownerId = id;
+      saveState();
+      renderNav();
+      renderApp();
+    }
+
+    function castVote(pollId, choice) {
+      const owner = getCurrentOwner();
+      state.votes[`${pollId}_${owner.id}`] = choice;
+      saveState();
+      showToast('Ваш голос збережено (локальний демо-режим).');
+      renderApp();
+    }
+
+    function showVoteProtocol(pollId) {
+      const owner = getCurrentOwner();
+      const poll = POLLS.find(p => p.id === pollId);
+      const choice = state.votes[`${pollId}_${owner.id}`];
+      const map = { for: 'ЗА', against: 'ПРОТИ', abstain: 'УТРИМАВСЯ' };
+      openModal('Протокол електронного голосу', `
+        <div style="display:grid;gap:9px;font-size:14px;">
+          <div><strong>Питання:</strong> ${poll.title}</div>
+          <div><strong>Учасник:</strong> ${owner.label}</div>
+          <div><strong>Площа (вага голосу):</strong> ${owner.area} м²</div>
+          <div><strong>Вибір:</strong> <span class="badge badge-emerald">${map[choice] || '—'}</span></div>
+          <div><strong>Режим збереження:</strong> локальний браузер (<code>localStorage</code>)</div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 7. PAYMENTS
+    // =========================================================================
+    function renderPayments() {
+      const owner = getCurrentOwner();
+      const ownerPayments = state.payments.filter(p => p.ownerId === owner.id);
+      const iban = 'UA123052990000026000000000000';
+
+      return `
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Оплата внесків</h1>
+            <p class="section-desc">Особовий рахунок, реквізити IBAN, демонстраційна оплата та історія квитанцій.</p>
+          </div>
+          <select class="select" onchange="changeOwner(this.value)">
+            ${OWNERS.map(o => `<option value="${o.id}" ${o.id===state.ownerId?'selected':''}>${o.label} (р/р ${o.account})</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="font-size:16px;font-weight:700;margin-bottom:14px;">Нарахування за Грудень 2026</h2>
+            <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
+              <span>Особовий рахунок</span><strong>${owner.account}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
+              <span>Площа квартири</span><strong>${owner.area} м²</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #e2e8f0;">
+              <span>Тариф на утримання будинку</span><strong>9,00 грн/м²</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:17px;padding:12px 0;">
+              <strong>До сплати:</strong><strong class="text-emerald">${fmt(owner.balance)}</strong>
+            </div>
+
+            <div class="callout callout-amber" style="margin-bottom:14px;">
+              <span>⚠️ Односторонній взаємозалік не застосовується автоматично. У разі наявності звірок (зокрема по актах ДВК) сума коригується виключно за рішенням зборів / офіційною звіркою.</span>
+            </div>
+
+            <button type="button" class="btn btn-emerald" style="width:100%;" onclick="makeDemoPayment()">
+              Оплатити ${fmt(owner.balance)} (демо)
+            </button>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:16px;font-weight:700;margin-bottom:14px;">Реквізити для оплати (IBAN)</h2>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;font-size:13.5px;display:grid;gap:8px;">
+              <div><strong>Отримувач:</strong> ОСББ «МЕТАЛУРГ-2016»</div>
+              <div><strong>Адреса будинку:</strong> вул. Чарівна, 4, м. Кам'янське</div>
+              <div><strong>IBAN (демо):</strong> <code id="ibanCode" style="background:#e2e8f0;padding:2px 6px;border-radius:5px;">${iban}</code></div>
+              <div><strong>Призначення:</strong> Внесок на утримання, кв. № ${owner.apt}, ${owner.account}</div>
+            </div>
+            <button type="button" class="btn btn-outline mt-16" onclick="copyIban('${iban}')">Скопіювати IBAN</button>
+          </div>
+        </div>
+
+        <div class="card mt-20">
+          <h2 style="font-size:16px;font-weight:700;margin-bottom:14px;">Історія оплат (${owner.label})</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Дата</th><th>Період</th><th>Спосіб</th><th class="text-right">Сума</th><th>Статус</th><th class="text-right">Квитанція</th></tr>
+              </thead>
+              <tbody>
+                ${ownerPayments.length ? ownerPayments.map(p => `
+                  <tr>
+                    <td>${p.date}</td>
+                    <td style="font-weight:600;">${p.period}</td>
+                    <td style="color:#64748b;">${p.method}</td>
+                    <td class="text-right font-bold">${fmt(p.amount)}</td>
+                    <td><span class="badge badge-emerald">${p.status}</span></td>
+                    <td class="text-right"><button type="button" class="btn btn-outline btn-sm" onclick="showReceipt('${p.id}')">Квитанція</button></td>
+                  </tr>
+                `).join('') : `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:20px;">Для цього рахунку ще немає демо-оплат.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyIban(iban) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(iban).then(() => showToast('IBAN скопійовано!')).catch(() => showToast('IBAN: ' + iban));
+      } else {
+        showToast('IBAN: ' + iban);
+      }
+    }
+
+    function makeDemoPayment() {
+      const owner = getCurrentOwner();
+      const today = new Date().toISOString().slice(0, 10);
+      const id = 'PAY-' + Math.floor(100000 + Math.random() * 900000);
+      state.payments.unshift({
+        id,
+        date: today,
+        ownerId: owner.id,
+        amount: owner.balance,
+        period: 'Грудень 2026',
+        method: 'Демо-оплата онлайн',
+        status: 'Сплачено'
+      });
+      saveState();
+      showToast('Демо-оплату успішно проведено!');
+      renderApp();
+    }
+
+    function showReceipt(id) {
+      const p = state.payments.find(x => x.id === id);
+      if (!p) return;
+      const owner = OWNERS.find(o => o.id === p.ownerId) || getCurrentOwner();
+      openModal('Електронна квитанція — ' + p.id, `
+        <div style="display:grid;gap:9px;font-size:14px;">
+          <div><strong>Отримувач:</strong> ОСББ «МЕТАЛУРГ-2016»</div>
+          <div><strong>Платник:</strong> ${owner.label} (р/р ${owner.account})</div>
+          <div><strong>Період:</strong> ${p.period}</div>
+          <div><strong>Дата оплати:</strong> ${p.date}</div>
+          <div><strong>Сума:</strong> <span class="text-emerald font-bold">${fmt(p.amount)}</span></div>
+          <div><strong>Статус:</strong> <span class="badge badge-emerald">${p.status}</span></div>
+          <div class="callout callout-emerald mt-16"><span>Демонстраційна квитанція. Зберігається локально у вашому браузері.</span></div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // STARTUP
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNav();
+      renderApp();
+    });
+  </script>
 </body>
 </html>
